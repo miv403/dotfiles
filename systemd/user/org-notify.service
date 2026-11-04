@@ -1,0 +1,9 @@
+[Unit]
+Description=Org-mode Agenda Desktop Reminder
+After=graphical-session.target
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/org-notify
+StandardOutput=journal
+StandardError=journal
