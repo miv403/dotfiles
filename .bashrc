@@ -173,6 +173,10 @@ date() {
   return 1
 }
 
+mkdir-dated() {
+  mkdir "$(date YMD)-$1"
+}
+
 trace-and-notify() {
   [ -z "$1" ] && echo "Provide PID: 'trace-and-notify 12345'" && return 1
   
