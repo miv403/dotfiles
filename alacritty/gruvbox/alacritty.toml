@@ -65,7 +65,7 @@ style = "Italic"
 [font.normal]
 # Default = ["VictorMono NF"]
 family = "VictorMono NF"
-style = "Regular"
+style = "Semibold"
 
 [window]
 dynamic_title = true

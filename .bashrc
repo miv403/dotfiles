@@ -24,6 +24,8 @@ if [ -d ~/.bashrc.d ]; then
 fi
 unset rc
 
+export XDG_CONFIG_HOME="$HOME/.config"
+
 # oh-my-posh
 eval "$($HOME/.local/bin/oh-my-posh --init --shell bash --config ~/.poshthemes/onehalf.minimal.omp.json)"
 
@@ -179,9 +181,9 @@ mkdir-dated() {
 
 trace-and-notify() {
   [ -z "$1" ] && echo "Provide PID: 'trace-and-notify 12345'" && return 1
-  
+
   local PID="$1"
-  
+
   # Fetch the name before the process dies
   local PROC_NAME
   if [ -f "/proc/$PID/comm" ]; then
@@ -195,7 +197,7 @@ trace-and-notify() {
   while kill -0 "$PID" 2>/dev/null; do 
     sleep 1
   done
-  
+
   notify-send "Process Finished" "$PROC_NAME (PID: $PID) has ended or was killed. $(date)"
 }
 
@@ -235,8 +237,12 @@ monitor-brightness() {
   elif [[ "$1" =~ ^[0-9]+$ ]] && (( $1 <= 100 ))
   then
     ddcutil setvcp 10 "$1"
+  elif [[ "$1" == "get"  ]]
+  then
+    ddcutil getvcp 10
+    return 0
   else
-    echo "usage: monitor-brightness (up|down)"
+    echo "usage: monitor-brightness (up|down|get)"
     echo "       monitor-brightness <value 0-100>"
     return 1
   fi
@@ -265,6 +271,5 @@ if [ -S "$SSH_AUTH_SOCK" ]; then
     fi
 fi
 
-
-
+# zoxide initialization
 eval "$(zoxide init bash)"
