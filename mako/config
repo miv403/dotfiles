@@ -31,6 +31,20 @@ default-timeout=0
 border-color=#fb4934
 default-timeout=0
 
+# Global defaults remain above...
+
+[app-name="org-agenda"]
+border-color=#fabd2f
+border-size=2
+background-color=#282828dd
+text-color=#ebdbb2
+default-timeout=30000
+icons=1
+
+[category="deadline"]
+border-color=#fb4934
+default-timeout=0
+
 # Global configuration for progress color (if not already set)
 progress-color=over #5588AAFF
 
