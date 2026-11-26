@@ -5,7 +5,9 @@
 
 // wayland environment export
 spawn-at-startup "dbus-update-activation-environment" "--systemd" "DISPLAY" "WAYLAND_DISPLAY" "XDG_CURRENT_DESKTOP" "NIRI_SOCKET"
-
+environment {
+    QT_QPA_PLATFORMTHEME "qt6ct"
+}
 // Input device configuration.
 // Find the full list of options on the wiki:
 // https://niri-wm.github.io/niri/Configuration:-Input
@@ -71,6 +73,12 @@ input {
     // Focus windows and outputs automatically when moving the mouse into them.
     // Setting max-scroll-amount="0%" makes it work only on windows already fully on screen.
     // focus-follows-mouse max-scroll-amount="0%"
+    
+    tablet {
+        // Maps the stylus/pen input exclusively to your external monitor
+        map-to-output "HDMI-A-1"
+    }
+    
 }
 
 // You can configure outputs by their name, which you can find
@@ -484,10 +492,10 @@ window-rule {
     default-floating-position x=30 y=50 relative-to="top-right"
 }
 
-window-rule { // https://github.com/mohitraghav1318/NiriSeek
-  match app-id="dev.mohit.NiriSeek"
-  open-floating true
-}
+// window-rule { // https://github.com/mohitraghav1318/NiriSeek
+//   match app-id="dev.mohit.NiriSeek"
+//   open-floating true
+// }
 
 window-rule {
     match app-id="^org\\.kde\\.kruler$"
@@ -508,7 +516,7 @@ window-rule {
 
 window-rule {
     match app-id=r#"obsidian"# 
-    opacity 0.88
+    // opacity 0.88
 
     background-effect {
         blur true
@@ -587,16 +595,19 @@ binds {
 
     // project manager
     Mod+P { spawn "pm" "menu"; }
-    Mod+Alt+P { spawn "pm" "menu" "--action" "codium"; }
-    Mod+Ctrl+P { spawn "pm" "menu" "--action" "tmux"; }
+    // Mod+Alt+P { spawn "pm" "menu" "--action" "codium"; }
+    // Mod+Ctrl+P { spawn "pm" "menu" "--action" "tmux"; }
 
     // clipboard::https://github.com/sentriz/cliphist
     // cliphist wipe
     Mod+Alt+V { spawn "sh" "-c" "cliphist list | fuzzel -d | cliphist decode | wl-copy"; }
-    Mod+Alt+Ctrl+V { spawn "sh" "-c" "cliphist list | fuzzel -d | cliphist delete"; }
+    // Mod+Alt+Ctrl+V { spawn "sh" "-c" "cliphist list | fuzzel -d | cliphist delete"; }
 
     // calculator shortcut
     XF86Calculator { spawn "gnome-calculator";}
+
+    // hmm
+    XF86Launch3 { spawn  "sh" "-c" "notify-send key pressed";}
 
     // org agenda
     //Mod+A { spawn "alacritty" "--title" "Agenda" "-e" "emacsclient" "-nw" "-e" "(org-agenda nil \"a\")"; }
