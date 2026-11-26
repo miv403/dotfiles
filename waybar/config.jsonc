@@ -23,6 +23,7 @@
         "custom/clipboard",
         "cpu",
         "memory",
+        "disk",
         // "temperature",
         "custom/temperature",
         "wireplumber",
@@ -62,6 +63,7 @@
             "^(.*) - mpv$": "  $1",
             "^(.*) - VLC media player$": "󰕼  $1",
             "^Tauon$": "󰎆  Tauon",
+            "^Spotifast$": "󰓇  Spotifast",
 
             "^miv@mivpc$": "  $0",
             "^Terminal$": "  $0",
@@ -165,10 +167,18 @@
     // },
     "cpu": {
         "format": "%{usage} ",
-        "tooltip": false
+        "tooltip": false,
+        "on-click": "/usr/bin/flatpak run --branch=stable --arch=x86_64 --command=missioncenter io.missioncenter.MissionCenter"
     },
     "memory": {
         "format": "%{} "
+    },
+    "disk": {
+        "path": "/",
+        "format": "%{percentage_used} ",
+        "interval": 30,
+        "tooltip": true,
+        "on-click": "alacritty --title 'Disk Usage Analyzer' -e 'dua' 'interactive'"
     },
     // "temperature": {
     //     "critical-threshold": 80,
@@ -240,7 +250,11 @@
     },
     "tray": {
         "icon-size": 14,
-        "spacing": 10
+        "spacing": 10,
+        "icons": {
+           "Akregator": "/home/miv/.local/share/icons/Cawnonical-Orange/apps/glyphs/akregator.svg",
+           "spotifast": "/home/miv/.local/share/icons/Cawnonical-Orange/misc/glyphs/play-circle.svg"
+        }
     },
     "custom/clipboard": {
         "format": "",
@@ -255,7 +269,6 @@
         "exec": "~/.config/waybar/scripts/waybar-wttr.py",
         "return-type": "json",
         "on-click": "flatpak run io.github.amit9838.mousam"
-        // Eğer flatpak değilse direkt "mousam" yazabilirsin
         // "on-click": "alacritty --class weather-terminal -e sh -c 'curl -s wttr.in; read -n 1 -p \"Press any key to close...\"'"
     }
 }
