@@ -1,0 +1,15 @@
+# ~/.local/share/applications/poweroff.desktop
+[Desktop Entry]
+Type=Application
+Version=1.5
+Name=Suspend
+GenericName=Suspend System
+Comment=Suspend the machine via systemd
+# Exec=systemctl poweroff
+Exec=suspend-fuzzel.sh
+# Optional safe version with inline Fuzzel confirmation:
+# Exec=sh -c 'printf "Cancel\nSuspend\n" | fuzzel --dmenu --prompt="Confirm Suspend? " --lines=2 | grep -qx "Suspend" && systemctl poweroff'
+Icon=/home/miv/.var/app/io.github.fabrialberio.pinapp/data/user-icons/suspend.svg
+Terminal=false
+Categories=System;
+Keywords=suspend;sleep;
