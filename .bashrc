@@ -26,6 +26,8 @@ unset rc
 
 export XDG_CONFIG_HOME="$HOME/.config"
 
+export QT_QPA_PLATFORMTHEME="qt6ct"
+
 # oh-my-posh
 eval "$($HOME/.local/bin/oh-my-posh --init --shell bash --config ~/.poshthemes/onehalf.minimal.omp.json)"
 
