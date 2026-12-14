@@ -20,7 +20,7 @@
     "modules-right": [
         // "idle_inhibitor",
         // "load",
-        "custom/clipboard",
+        // "custom/clipboard",
         "cpu",
         "memory",
         "disk",
@@ -256,12 +256,12 @@
            "spotifast": "/home/miv/.local/share/icons/Cawnonical-Orange/misc/glyphs/play-circle.svg"
         }
     },
-    "custom/clipboard": {
-        "format": "",
-        "on-click": "cliphist list | fuzzel -d | cliphist decode | wl-copy",
-        "on-click-right": "cliphist wipe && notify-send 'Clipboard Cleared'",
-        "tooltip-format": "Left-click: Open History\nRight-click: Clear History"
-    },
+    // "custom/clipboard": {
+    //     "format": "",
+    //     "on-click": "cliphist list | fuzzel -d | cliphist decode | wl-copy",
+    //     "on-click-right": "cliphist wipe && notify-send 'Clipboard Cleared'",
+    //     "tooltip-format": "Left-click: Open History\nRight-click: Clear History"
+    // },
     "custom/weather": {
         "format": "{}",
         "tooltip": true,
