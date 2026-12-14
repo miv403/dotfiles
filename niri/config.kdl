@@ -5,9 +5,12 @@
 
 // wayland environment export
 spawn-at-startup "dbus-update-activation-environment" "--systemd" "DISPLAY" "WAYLAND_DISPLAY" "XDG_CURRENT_DESKTOP" "NIRI_SOCKET"
+spawn-at-startup "gnome-keyring-daemon" "--start" "--components=secrets"
 environment {
     QT_QPA_PLATFORMTHEME "qt6ct"
+    XDG_CURRENT_DESKTOP "niri:GNOME"
 }
+
 // Input device configuration.
 // Find the full list of options on the wiki:
 // https://niri-wm.github.io/niri/Configuration:-Input
@@ -317,7 +320,6 @@ spawn-at-startup "swaybg" "-m" "fill" "-i" "/home/miv/Pictures/Wallpapers/Artemi
 spawn-at-startup "wl-paste" "--type" "text" "--watch" "cliphist" "store"  "-max-items" "100"
 spawn-at-startup "wl-paste" "--type" "image" "--watch" "cliphist" "store" "-max-items" "100"
 
-spawn-at-startup "gnome-keyring-daemon" "--start" "--components=secrets"
 
 // spawn-at-startup "avizo-service"
 
@@ -411,6 +413,30 @@ window-rule {
 }
 
 window-rule {
+    // Match gnome-calculator (handles standard and flatpak installs)
+    match app-id="^io\\.github\\.Qalculate\\.qalculate-qt$"
+    
+    // Force it to open floating
+    open-floating true
+    
+    // Set the small, fixed window dimensions
+    default-column-width { fixed 490; }
+    default-window-height { fixed 367; }
+    default-floating-position x=30 y=30 relative-to="bottom-right"
+}
+
+window-rule {
+    // Match gnome-calculator (handles standard and flatpak installs)
+    match app-id="^mate-calc$"
+    
+    // Force it to open floating
+    open-floating true
+    
+    // Set the small, fixed window dimensions
+    default-floating-position x=30 y=30 relative-to="bottom-right"
+}
+
+window-rule {
     // Match both old gcolor3 and modern nl.hjdskes.ColorPicker (native or flatpak)
     match app-id="^(gcolor3|nl\\.hjdskes\\.ColorPicker)$"
     
@@ -423,13 +449,13 @@ window-rule {
 }
 
 window-rule {
-    match title="Calendar"
+    match title="^Calendar$"
     open-floating true
     default-floating-position x=0 y=60 relative-to="top"
 }
 
 window-rule {
-    match title="Agenda"
+    match title="^Agenda$"
     open-floating true
     default-floating-position x=0 y=50 relative-to="top"
     // Ekranın ortasında şık ve odaklı bir boyutta açılması için:
@@ -451,7 +477,7 @@ window-rule {
 }
 
 window-rule {
-    match title="Citation Dialog"
+    match title="^Citation Dialog$"
     open-floating true
     default-floating-position x=0 y=100 relative-to="top"
     default-column-width { fixed 940; }
@@ -461,7 +487,7 @@ window-rule {
 }
 window-rule {
     // Sadece app-id'si 'scratchpad' olan pencereleri yakala
-    match app-id="scratchpad"
+    match app-id="^scratchpad$"
 
     open-floating true
     default-floating-position x=0 y=50 relative-to="top"
@@ -515,7 +541,7 @@ window-rule {
 }
 
 window-rule {
-    match app-id=r#"obsidian"# 
+    match app-id=r"^md\\.obsidian\\.Obsidian$"
     // opacity 0.88
 
     background-effect {
@@ -550,14 +576,16 @@ window-rule{
 //     }
 // }
 
-// window-rule {
-//     match app-id=r#"firefox"# 
-//     opacity 0.75
-// 
-//     background-effect {
-//         blur true
-//     }
-// }
+window-rule {
+    match app-id="^org\\.mozilla\\.firefox$"
+    // opacity 0.75
+
+    // background-effect {
+    //     blur true
+    // }
+    default-column-width  { fixed 1884; }
+    default-window-height  { fixed 1008; }
+}
 
 binds {
     // Keys consist of modifiers separated by + signs, followed by an XKB key name
@@ -572,29 +600,31 @@ binds {
 
     // Mod-Shift-/, which is usually the same as Mod-?,
     // shows a list of important hotkeys.
+    // Mod+Shift+Slash { show-hotkey-overlay; }
+    Mod+Shift+Home { show-hotkey-overlay; }
 
     // https://github.com/ysfduzgun/selectra/
     // https://github.com/miv403/selectra/
-    // Super+T { spawn-sh "/home/miv/repos/selectra/selectrag-wayland.py" ; }
-    Super+T { spawn-sh "/home/miv/.local/bin/selectra.py" ; }
+    // Mod+T { spawn-sh "/home/miv/repos/selectra/selectrag-wayland.py" ; }
+    Mod+T hotkey-overlay-title="Selectra" { spawn-sh "/home/miv/.local/bin/selectra.py" ; }
 
     // ocr script
-    Mod+Shift+T { spawn "~/.local/bin/niri-ocr"; }
+    Mod+Shift+T hotkey-overlay-title="OCR" { spawn "~/.local/bin/niri-ocr"; }
 
     // rofi-tdk
-    Mod+Ctrl+T {spawn "~/.local/bin/rofi-tdk.sh";}
+    Mod+Ctrl+T hotkey-overlay-title="TDK Sözlük" {spawn "~/.local/bin/rofi-tdk.sh";}
 
     // seeker (quick-launchers/seeker)
-    Mod+Tab { spawn "seeker"; }
+    Mod+Tab hotkey-overlay-title="Seek to Window" { spawn "seeker"; }
 
     // finder (quick-launchers/finder)
-    Mod+Alt+F { spawn "finder"; }
+    Mod+Alt+F hotkey-overlay-title="Finder" { spawn "finder"; }
 
     // library (quick-launchers/library)
-    Mod+Alt+Shift+L { spawn "library"; }
+    Mod+Alt+Shift+L hotkey-overlay-title="Library" { spawn "library"; }
 
     // project manager
-    Mod+P { spawn "pm" "menu"; }
+    Mod+P hotkey-overlay-title="Project Manager" { spawn "pm" "menu"; }
     // Mod+Alt+P { spawn "pm" "menu" "--action" "codium"; }
     // Mod+Ctrl+P { spawn "pm" "menu" "--action" "tmux"; }
 
@@ -604,7 +634,9 @@ binds {
     // Mod+Alt+Ctrl+V { spawn "sh" "-c" "cliphist list | fuzzel -d | cliphist delete"; }
 
     // calculator shortcut
-    XF86Calculator { spawn "gnome-calculator";}
+    // XF86Calculator { spawn "gnome-calculator";}
+    XF86Calculator { spawn "mate-calc";}
+    Shift+XF86Calculator { spawn "qalculate-qt";}
 
     // hmm
     XF86Launch3 { spawn  "sh" "-c" "notify-send key pressed";}
@@ -623,7 +655,6 @@ binds {
     // terminal tmux scratchpad
     Mod+Shift+Return { spawn "~/.config/niri/scripts/niri-scratchpad.sh"; }
 
-    Mod+Shift+Slash { show-hotkey-overlay; }
 
     // Spawns wl-mirror targeted to the currently active display
     Mod+Shift+W repeat=false { spawn-sh "wl-mirror $(niri msg --json focused-output | jq -r .name)"; }
@@ -641,7 +672,7 @@ binds {
 
     // Use spawn-sh to run a shell command. Do this if you need pipes, multiple commands, etc.
     // Note: the entire command goes as a single argument. It's passed verbatim to `sh -c`.
-    Super+Alt+S allow-when-locked=true hotkey-overlay-title=null { spawn-sh "pkill orca || exec orca"; }
+    Mod+Alt+S allow-when-locked=true hotkey-overlay-title=null { spawn-sh "pkill orca || exec orca"; }
     // For example, this is a standard bind to toggle the screen reader (orca).
 
     // Example volume keys mappings for PipeWire & WirePlumber.
