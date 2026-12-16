@@ -320,6 +320,7 @@ spawn-at-startup "swaybg" "-m" "fill" "-i" "/home/miv/Pictures/Wallpapers/Artemi
 spawn-at-startup "wl-paste" "--type" "text" "--watch" "cliphist" "store"  "-max-items" "100"
 spawn-at-startup "wl-paste" "--type" "image" "--watch" "cliphist" "store" "-max-items" "100"
 
+spawn-at-startup "rofi-tdk.sh init"
 
 // spawn-at-startup "avizo-service"
 
@@ -664,7 +665,8 @@ binds {
     Mod+D hotkey-overlay-title="Run an Application: fuzzel" { spawn "fuzzel"; }
 
     // Super+Alt+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }
-    Mod+Alt+L hotkey-overlay-title="Lock Screen" { spawn "hyprlock"; }
+    // Mod+Alt+L hotkey-overlay-title="Lock Screen" { spawn "hyprlock"; }
+    Mod+Alt+L hotkey-overlay-title="Lock Screen" { spawn "~/.config/niri/scripts/lock-screen.sh"; }
 
     // Mod+Shift+D { spawn "nwg-drawer" "-c" "4" "-is" "36" "-term" "alacritty"; }
     // Mod+Shift+D { spawn "nwg-drawer" "-mt" "100" "-mb" "100" "-ml" "450" "-mr" "450" "-c" "4" "-is" "48" "-i"; }
