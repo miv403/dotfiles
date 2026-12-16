@@ -46,9 +46,6 @@ export PATH=$HOME/go/bin:$PATH
 export PATH=$PATH:~/.spoofdpi/bin
 export PATH=${PATH}:/usr/local/cuda-13.1/bin
 
-# rofi-tdk database
-export DATABASE="$HOME/.local/share/rofi-tdk.tar.gz"
-
 # workspace path
 export WORKSPACE="$HOME/workspace"
 
@@ -249,6 +246,15 @@ monitor-brightness() {
     return 1
   fi
   ddcutil getvcp 10
+}
+
+cheat() { # https://cheat.sh/
+  # curl "cheat.sh/$1"
+  curl "cht.sh/$1"
+}
+
+open() { # xdg-open
+  ( setsid xdg-open "$@" >/dev/null 2>&1 & )
 }
 
 # ssh agent socket
