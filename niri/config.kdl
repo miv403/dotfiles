@@ -322,6 +322,8 @@ spawn-at-startup "wl-paste" "--type" "image" "--watch" "cliphist" "store" "-max-
 
 spawn-at-startup "rofi-tdk.sh init"
 
+spawn-at-startup "wlsunset" "-l" "41.0221491" "-L" "28.9661852"  "-t" "4000"
+
 // spawn-at-startup "avizo-service"
 
 // To run a shell command (with variables, pipes, etc.), use spawna-sh-at-startup:
@@ -953,6 +955,9 @@ binds {
     // Powers off the monitors. To turn them back on, do any input like
     // moving the mouse or pressing any other key.
     Mod+Shift+P { power-off-monitors; }
+    
+    Mod+Shift+N { spawn-sh "pkill wlsunset || wlsunset -l 41.0221491 -L 28.9661852  -t 4000"; }
+
 }
 
 include "basicsettings.kdl" // Added by niri-settings

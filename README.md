@@ -23,6 +23,7 @@
 - [selectra](https://github.com/miv403/selectra): tureng dictionary lookup with notification
 - [rofi-tdk.sh](https://github.com/metwse/rofi-tdk.sh): tdk sözlük for rofi
 - [project manager](https://github.com/miv403/project-manager): project switcher/manager with fuzzel.
+- wlsunset: blue light filter
 
 #### quick launchers
 
