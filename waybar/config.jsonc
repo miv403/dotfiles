@@ -51,6 +51,7 @@
             "^(.*) - Mozilla Thunderbird$": "  $1",
             "^(.*) - Chromium$": "  $1",
             "^(.*) \\| Microsoft Teams$": "󰊻  $1",
+            "^Akregator$" : "  Akregator",
 
             "^(.*) - VSCodium$": "󰨞  $1",
             "^(.*) - Visual Studio Code$": "󰨞  $1",
@@ -131,7 +132,7 @@
 	        "mpv": " ",
           "vlc": "󰕼 ",
           "spotifast": "󰓇 ",
-          "fastpotify": "󰓇 ",
+          "spotify": "󰓇 ",
           "tauon": " ",
           "firefox": "󰈹 "
 	    },
