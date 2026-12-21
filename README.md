@@ -39,6 +39,7 @@
 - tmux
   - scratchpad
 - nvim
+- `monitor-brightness()` in `.bashrc`: function to set external monitor brightness with ddcutil.
 
 ### calendar/agenda
 
