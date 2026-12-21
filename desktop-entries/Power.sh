@@ -5,6 +5,7 @@ options=(
     "Lock"
     "Power Off"
     "Reboot"
+    "Cancel"
 )
 
 choice=$(printf "%s\n" "${options[@]}" | fuzzel \
@@ -24,6 +25,9 @@ case "$choice" in
         ;;
     "Reboot")
         systemctl reboot
+        ;;
+    "Cancel")
+        exit 0
         ;;
     "")
         exit 0
