@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Version=1.5
+Name=Power
+GenericName=Power Menu
+Comment=Suspend, lock, power off, or reboot the system
+Exec=Power.sh
+Icon=/home/miv/.local/share/icons/Cawnonical-Orange/misc/glyphs/power-settings-circle.svg
+Terminal=false
+Categories=System;
+Keywords=power;suspend;lock;poweroff;reboot;shutdown;
