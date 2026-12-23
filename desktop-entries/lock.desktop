@@ -1,0 +1,12 @@
+# ~/.local/share/applications/lock.desktop
+[Desktop Entry]
+Type=Application
+Version=1.5
+Name=Lock
+GenericName=Lock Screen
+Comment=Lock the screen and power off monitors
+Exec=lock-fuzzel.sh
+Icon=/home/miv/.local/share/icons/Cawnonical-Orange/misc/glyphs/power-settings-circle.svg
+Terminal=false
+Categories=System;
+Keywords=lock;screen;hyprlock;

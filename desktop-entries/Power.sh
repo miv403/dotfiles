@@ -3,6 +3,7 @@
 options=(
     "Suspend"
     "Lock"
+    "Logout"
     "Power Off"
     "Reboot"
     "Cancel"
@@ -10,21 +11,24 @@ options=(
 
 choice=$(printf "%s\n" "${options[@]}" | fuzzel \
     --dmenu \
-    --prompt="Power > " \
+    --prompt=" > " \
     --lines="${#options[@]}")
 
 case "$choice" in
     "Suspend")
-        ( ( hyprlock ) >/dev/null 2>&1 & ) ; sleep 0.5 ; systemctl suspend
+        suspend-fuzzel.sh
         ;;
     "Lock")
-        ( ( hyprlock ) >/dev/null 2>&1 & ) ; sleep 0.5 ; niri msg action power-off-monitors
+        lock-fuzzel.sh
+        ;;
+    "Logout")
+        logout-fuzzel.sh
         ;;
     "Power Off")
-        systemctl poweroff
+        poweroff-fuzzel.sh
         ;;
     "Reboot")
-        systemctl reboot
+        reboot-fuzzel.sh
         ;;
     "Cancel")
         exit 0

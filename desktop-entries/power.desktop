@@ -8,4 +8,4 @@ Exec=Power.sh
 Icon=/home/miv/.local/share/icons/Cawnonical-Orange/misc/glyphs/power-settings-circle.svg
 Terminal=false
 Categories=System;
-Keywords=power;suspend;lock;poweroff;reboot;shutdown;
+Keywords=power;suspend;lock;logout;poweroff;reboot;shutdown;
