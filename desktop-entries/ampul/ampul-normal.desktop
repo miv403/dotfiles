@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Version=1.5
+Name=Ampul Normal
+GenericName=Ampul Normal Mode
+Comment=Change Ampul mode to Normal
+Exec=ampul-wrapper.sh Ampul-Normal.py
+Icon=/home/miv/.var/app/io.github.fabrialberio.pinapp/data/user-icons/ampul-normal.svg
+Terminal=false
+Categories=System;
+Keywords=normal;ampul;

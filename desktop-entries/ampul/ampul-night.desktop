@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Version=1.5
+Name=Ampul Night
+GenericName=Ampul Night Mode
+Comment=Change Ampul mode to Night
+Exec=ampul-wrapper.sh Ampul-Night.py
+Icon=/home/miv/.var/app/io.github.fabrialberio.pinapp/data/user-icons/ampul-night.svg
+Terminal=false
+Categories=System;
+Keywords=night;ampul;

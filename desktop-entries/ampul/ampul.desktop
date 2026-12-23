@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Version=1.5
+Name=Ampul
+GenericName=Ampul Mode
+Comment=Change Mode of Ampul
+Exec=Ampul.sh
+Icon=/home/miv/.var/app/io.github.fabrialberio.pinapp/data/user-icons/ampul.svg
+Terminal=false
+Categories=System;
+Keywords=night;normal;ampul;
