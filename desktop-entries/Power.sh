@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 
 options=(
-    "Suspend"
-    "Lock"
-    "Logout"
-    "Power Off"
-    "Reboot"
-    "Cancel"
+    "󰜺 Cancel"
+    " Lock"
+    "󰗼 Logout"
+    "󰤄 Suspend"
+    " Reboot"
+    " Power Off"
 )
 
 choice=$(printf "%s\n" "${options[@]}" | fuzzel \
@@ -15,23 +15,23 @@ choice=$(printf "%s\n" "${options[@]}" | fuzzel \
     --lines="${#options[@]}")
 
 case "$choice" in
-    "Suspend")
-        suspend-fuzzel.sh
+    "󰜺 Cancel")
+        exit 0
         ;;
-    "Lock")
+    " Lock")
         lock-fuzzel.sh
         ;;
-    "Logout")
+    "󰗼 Logout")
         logout-fuzzel.sh
         ;;
-    "Power Off")
-        poweroff-fuzzel.sh
+    "󰤄 Suspend")
+        suspend-fuzzel.sh
         ;;
-    "Reboot")
+    " Reboot")
         reboot-fuzzel.sh
         ;;
-    "Cancel")
-        exit 0
+    " Power Off")
+        poweroff-fuzzel.sh
         ;;
     "")
         exit 0
